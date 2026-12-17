@@ -1,0 +1,7 @@
+# SOC 2 scope of this repository, read hourly by the secops agent.
+# No file means in scope. Changing it needs a reviewed PR: it is the audit evidence.
+soc2:
+  in_scope: true
+vendors:
+  ignore:
+    elevenlabs: "Used only by the luigi voice demo (fictional pizzeria orders): no customer data, decided not a vendor"
