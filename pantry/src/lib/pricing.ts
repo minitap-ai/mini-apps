@@ -1,4 +1,5 @@
 import { PRODUCTS, productById, type Product, type Variant } from "./catalog";
+import type { Locale } from "./i18n";
 
 export const DELIVERY_FEE_CENTS = 299;
 export const FREE_DELIVERY_FROM_CENTS = 3500;
@@ -61,4 +62,7 @@ export function totals(lines: CartLine[], day: Date, promo?: Promo | null): Tota
   return { subtotalCents, discountCents, deliveryCents, totalCents: subtotalCents - discountCents + deliveryCents, itemCount };
 }
 
-export const euros = (cents: number): string => `€${(cents / 100).toFixed(2)}`;
+export function euros(cents: number, locale: Locale = "en"): string {
+  const amount = (cents / 100).toFixed(2);
+  return locale === "fr" ? `${amount.replace(".", ",")}\u00a0€` : `€${amount}`;
+}

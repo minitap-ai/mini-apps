@@ -1,0 +1,236 @@
+/** English and French strings for Home, Cart and Checkout. English is the default and the reference. */
+
+export const LOCALES = ["en", "fr"] as const;
+export type Locale = (typeof LOCALES)[number];
+
+export const LOCALE_NAMES: Record<Locale, string> = { en: "English", fr: "Français" };
+
+export const en = {
+  "language.title": "Language",
+
+  "tab.home": "Home",
+  "tab.search": "Search",
+  "tab.cart": "Cart",
+  "tab.orders": "Orders",
+  "tab.account": "Account",
+
+  "home.greeting": "Hello",
+  "home.greetingName": "Hello {name}",
+  "home.bannerA.title": "Free delivery from €35",
+  "home.bannerA.subtitle": "On every order, every day",
+  "home.bannerB.title": "10% off your first order",
+  "home.bannerB.subtitle": "Use the code WELCOME10 at checkout",
+  "home.categories": "Shop by category",
+  "home.deal": "Deal of the day",
+  "home.recommended": "Recommended for you",
+
+  "category.fruits": "Fruits",
+  "category.vegetables": "Vegetables",
+  "category.dairy": "Dairy & eggs",
+  "category.bakery": "Bakery",
+  "category.pantry": "Pantry staples",
+  "category.drinks": "Drinks",
+
+  "product.addA": "Add to cart",
+  "product.addB": "Add to basket",
+  "product.added": "{name} added",
+  "product.organic": "Organic",
+  "product.saleBadge": "Deal of the day −20%",
+  "product.photo": "Photo of {name}",
+
+  "quantity.decrease": "Decrease quantity",
+  "quantity.increase": "Increase quantity",
+
+  "sheet.close": "Close",
+  "consent.title": "We value your privacy",
+  "consent.body": "We use cookies to keep your basket, measure how Pantry is used and show offers you may like.",
+  "consent.accept": "Accept all",
+  "consent.manage": "Manage choices",
+  "consent.manageTitle": "Privacy choices",
+  "consent.essential": "Essential",
+  "consent.essentialHint": "Needed for your cart and sign-in",
+  "consent.analytics": "Analytics",
+  "consent.analyticsHint": "Helps us improve Pantry",
+  "consent.ads": "Personalised offers",
+  "consent.save": "Save choices",
+
+  "whatsNew.title": "What's new in Pantry",
+  "whatsNew.express.title": "Express delivery",
+  "whatsNew.express.body": "Get your groceries in under an hour in selected areas.",
+  "whatsNew.deal.title": "Deal of the day",
+  "whatsNew.deal.body": "One product at 20% off, every day.",
+  "whatsNew.reorder.title": "Reorder in one tap",
+  "whatsNew.reorder.body": "Find your past baskets under Orders.",
+  "whatsNew.close": "Got it",
+
+  "cart.emptyTitle": "Your cart is empty",
+  "cart.emptyBody": "Add products from Home or Search.",
+  "cart.startShopping": "Start shopping",
+  "cart.title": "Your cart",
+  "cart.promoHeading": "Promo code",
+  "cart.promoCode": "Code",
+  "cart.promoApply": "Apply",
+  "cart.promoRemove": "Remove",
+  "cart.promoInvalid": "This code is not valid.",
+  "cart.promoMinimum": "This code needs a subtotal of at least {amount}.",
+  "cart.promoApplied": "{code}: {label}",
+  "cart.freeDeliveryHint": "Add {amount} more for free delivery.",
+  "cart.checkout": "Checkout",
+  "cart.signInToCheckout": "Sign in to check out",
+  "promo.WELCOME10": "10% off your order",
+  "promo.FRESH5": "5% off fresh produce orders",
+
+  "totals.subtotal": "Subtotal",
+  "totals.discount": "Discount",
+  "totals.delivery": "Delivery",
+  "totals.free": "Free",
+  "totals.total": "Total",
+
+  "checkout.title": "Checkout",
+  "checkout.address": "Delivery address",
+  "checkout.street": "Street address",
+  "checkout.city": "City",
+  "checkout.postcode": "Postcode",
+  "checkout.useLocation": "Use my location",
+  "checkout.slot": "Delivery slot",
+  "checkout.today": "Today",
+  "checkout.tomorrow": "Tomorrow",
+  "checkout.payment": "Payment",
+  "checkout.cardNumber": "Card number",
+  "checkout.expiry": "Expiry (MM/YY)",
+  "checkout.expiryPlaceholder": "MM/YY",
+  "checkout.cvc": "CVC",
+  "checkout.simulated": "Payment is simulated: no card is charged.",
+  "checkout.placeOrder": "Place order",
+  "checkout.back": "Back to cart",
+  "checkout.locationError": "We couldn't find your location. Enter your address instead.",
+  "checkout.slotError": "Choose a delivery slot.",
+  "checkout.streetError": "Enter your street address.",
+  "checkout.cityError": "Enter your city.",
+  "checkout.postcodeError": "Enter a 5-digit postcode.",
+  "checkout.cardError": "Enter the 16 digits of your card.",
+  "checkout.expiryError": "Enter the expiry date as MM/YY.",
+  "checkout.cvcError": "Enter the 3-digit security code.",
+} as const;
+
+export type TKey = keyof typeof en;
+export type TParams = Record<string, string>;
+
+/**
+ * \u00a0 is the no-break space French puts before ":", "?", "%" and "€". Add buttons and tab names are
+ * short: longer ones squeeze the product cards or are cut off on a phone.
+ */
+export const fr: Record<TKey, string> = {
+  "language.title": "Langue",
+
+  "tab.home": "Accueil",
+  "tab.search": "Recherche",
+  "tab.cart": "Panier",
+  "tab.orders": "Achats",
+  "tab.account": "Compte",
+
+  "home.greeting": "Bonjour",
+  "home.greetingName": "Bonjour {name}",
+  "home.bannerA.title": "Livraison gratuite dès 35\u00a0€",
+  "home.bannerA.subtitle": "Sur toutes les commandes, tous les jours",
+  "home.bannerB.title": "10\u00a0% de réduction sur votre première commande",
+  "home.bannerB.subtitle": "Utilisez le code WELCOME10 dans votre panier",
+  "home.categories": "Nos rayons",
+  "home.deal": "Offre du jour",
+  "home.recommended": "Recommandé pour vous",
+
+  "category.fruits": "Fruits",
+  "category.vegetables": "Légumes",
+  "category.dairy": "Crèmerie et œufs",
+  "category.bakery": "Boulangerie",
+  "category.pantry": "Épicerie",
+  "category.drinks": "Boissons",
+
+  "product.addA": "Ajouter",
+  "product.addB": "Au panier",
+  "product.added": "Ajouté\u00a0: {name}",
+  "product.organic": "Bio",
+  "product.saleBadge": "Offre du jour −20\u00a0%",
+  "product.photo": "Photo\u00a0: {name}",
+
+  "quantity.decrease": "Diminuer la quantité",
+  "quantity.increase": "Augmenter la quantité",
+
+  "sheet.close": "Fermer",
+  "consent.title": "Votre vie privée compte",
+  "consent.body": "Nous utilisons des cookies pour conserver votre panier, mesurer l'utilisation de Pantry et vous proposer des offres susceptibles de vous plaire.",
+  "consent.accept": "Tout accepter",
+  "consent.manage": "Gérer mes choix",
+  "consent.manageTitle": "Choix de confidentialité",
+  "consent.essential": "Essentiels",
+  "consent.essentialHint": "Nécessaires au panier et à la connexion",
+  "consent.analytics": "Mesure d'audience",
+  "consent.analyticsHint": "Nous aide à améliorer Pantry",
+  "consent.ads": "Offres personnalisées",
+  "consent.save": "Enregistrer mes choix",
+
+  "whatsNew.title": "Les nouveautés de Pantry",
+  "whatsNew.express.title": "Livraison express",
+  "whatsNew.express.body": "Vos courses en moins d'une heure dans certaines zones.",
+  "whatsNew.deal.title": "Offre du jour",
+  "whatsNew.deal.body": "Un produit à −20\u00a0%, chaque jour.",
+  "whatsNew.reorder.title": "Recommandez en un geste",
+  "whatsNew.reorder.body": "Retrouvez vos anciens paniers dans Achats.",
+  "whatsNew.close": "Compris",
+
+  "cart.emptyTitle": "Votre panier est vide",
+  "cart.emptyBody": "Ajoutez des produits depuis Accueil ou Recherche.",
+  "cart.startShopping": "Commencer mes courses",
+  "cart.title": "Votre panier",
+  "cart.promoHeading": "Code promo",
+  "cart.promoCode": "Code",
+  "cart.promoApply": "Appliquer",
+  "cart.promoRemove": "Retirer",
+  "cart.promoInvalid": "Ce code n'est pas valide.",
+  "cart.promoMinimum": "Ce code nécessite un sous-total d'au moins {amount}.",
+  "cart.promoApplied": "{code}\u00a0: {label}",
+  "cart.freeDeliveryHint": "Plus que {amount} pour la livraison gratuite.",
+  "cart.checkout": "Commander",
+  "cart.signInToCheckout": "Se connecter pour commander",
+  "promo.WELCOME10": "10\u00a0% de réduction sur votre commande",
+  "promo.FRESH5": "5\u00a0% de réduction sur les produits frais",
+
+  "totals.subtotal": "Sous-total",
+  "totals.discount": "Réduction",
+  "totals.delivery": "Livraison",
+  "totals.free": "Gratuite",
+  "totals.total": "Total",
+
+  "checkout.title": "Commande",
+  "checkout.address": "Adresse de livraison",
+  "checkout.street": "Numéro et rue",
+  "checkout.city": "Ville",
+  "checkout.postcode": "Code postal",
+  "checkout.useLocation": "Utiliser ma position",
+  "checkout.slot": "Créneau de livraison",
+  "checkout.today": "Aujourd'hui",
+  "checkout.tomorrow": "Demain",
+  "checkout.payment": "Paiement",
+  "checkout.cardNumber": "Numéro de carte",
+  "checkout.expiry": "Expiration (MM/AA)",
+  "checkout.expiryPlaceholder": "MM/AA",
+  "checkout.cvc": "CVC",
+  "checkout.simulated": "Le paiement est simulé\u00a0: aucune carte n'est débitée.",
+  "checkout.placeOrder": "Passer la commande",
+  "checkout.back": "Retour au panier",
+  "checkout.locationError": "Impossible de trouver votre position. Saisissez plutôt votre adresse.",
+  "checkout.slotError": "Choisissez un créneau de livraison.",
+  "checkout.streetError": "Saisissez votre numéro et votre rue.",
+  "checkout.cityError": "Saisissez votre ville.",
+  "checkout.postcodeError": "Saisissez un code postal à 5 chiffres.",
+  "checkout.cardError": "Saisissez les 16 chiffres de votre carte.",
+  "checkout.expiryError": "Saisissez la date d'expiration au format MM/AA.",
+  "checkout.cvcError": "Saisissez le code de sécurité à 3 chiffres.",
+};
+
+const STRINGS: Record<Locale, Record<TKey, string>> = { en, fr };
+
+/** The string for a key, with each `{name}` replaced by its param. */
+export function translate(locale: Locale, key: TKey, params: TParams = {}): string {
+  return STRINGS[locale][key].replace(/\{(\w+)\}/g, (placeholder, name: string) => params[name] ?? placeholder);
+}

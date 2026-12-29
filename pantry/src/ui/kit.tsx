@@ -12,6 +12,7 @@ import {
   type TextInputProps,
   type ViewStyle,
 } from "react-native";
+import { useI18n } from "@/state/i18n";
 import { colors, radius, space, type } from "./theme";
 
 export function Screen({ children, testID, scroll = true }: { children: ReactNode; testID: string; scroll?: boolean }) {
@@ -188,13 +189,14 @@ export function Row({ children, style }: { children: ReactNode; style?: StylePro
 }
 
 export function Stepper({ value, onChange, testID, min = 0 }: { value: number; onChange: (v: number) => void; testID: string; min?: number }) {
+  const { t } = useI18n();
   return (
     <View style={styles.row} testID={testID}>
-      <Pressable testID={`${testID}-minus`} accessibilityRole="button" accessibilityLabel="Decrease quantity" disabled={value <= min} onPress={() => onChange(value - 1)} style={[styles.stepperButton, value <= min && styles.buttonDisabled]}>
+      <Pressable testID={`${testID}-minus`} accessibilityRole="button" accessibilityLabel={t("quantity.decrease")} disabled={value <= min} onPress={() => onChange(value - 1)} style={[styles.stepperButton, value <= min && styles.buttonDisabled]}>
         <Text style={styles.stepperSign}>−</Text>
       </Pressable>
       <Text style={[type.bodyStrong, { minWidth: 28, textAlign: "center" }]} testID={`${testID}-value`}>{value}</Text>
-      <Pressable testID={`${testID}-plus`} accessibilityRole="button" accessibilityLabel="Increase quantity" onPress={() => onChange(value + 1)} style={styles.stepperButton}>
+      <Pressable testID={`${testID}-plus`} accessibilityRole="button" accessibilityLabel={t("quantity.increase")} onPress={() => onChange(value + 1)} style={styles.stepperButton}>
         <Text style={styles.stepperSign}>+</Text>
       </Pressable>
     </View>

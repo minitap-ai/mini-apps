@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Alert, Platform, Text } from "react-native";
 import { useUser } from "@/state/app";
 import { Body, Button, LinkRow, Screen, Title } from "@/ui/kit";
+import { LanguageToggle } from "@/ui/language-toggle";
 import { Dialog } from "@/ui/sheets";
 import { type } from "@/ui/theme";
 
@@ -15,6 +16,7 @@ export default function Account() {
         <Title>Account</Title>
         <Body>Sign in to see your orders, addresses and settings.</Body>
         <Button label="Sign in" testID="account-sign-in" onPress={() => router.push("/sign-in")} />
+        <LanguageToggle />
       </Screen>
     );
   }
@@ -32,6 +34,7 @@ export default function Account() {
       <LinkRow label="Edit profile" hint="Name and delivery address" testID="account-edit-profile" onPress={() => router.push("/profile")} />
       <LinkRow label="Notifications" hint="Order updates and offers" testID="account-notifications" onPress={() => router.push("/notifications")} />
       <LinkRow label="Your orders" testID="account-orders" onPress={() => router.navigate("/orders")} />
+      <LanguageToggle />
       <Button label="Sign out" testID="account-sign-out" kind="secondary" onPress={signOut} />
       <Button label="Delete account" testID="account-delete" kind="ghost" onPress={() => setConfirmDelete(true)} />
       {confirmDelete ? (

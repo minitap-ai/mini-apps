@@ -4,6 +4,8 @@ Pantry is a test target for Minitap's replay: a grocery app that behaves like a 
 interruptions and timing changes that make a recorded test drift. It has **no planted bugs**: every flow
 below works; only *when* and *how* it shows changes. All of it goes through `src/lib/chaos.ts`.
 
+The wording quoted here is the English one; Home, Cart and Checkout are also in French (Account → Language).
+
 ## Control mode
 
 | App environment variable | Effect |

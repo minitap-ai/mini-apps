@@ -1,3 +1,4 @@
+import { translate, type Locale } from "./i18n";
 import type { CartLine, Totals } from "./pricing";
 
 export interface Address {
@@ -37,18 +38,23 @@ export function nextOrderNumber(orders: Order[]): string {
 
 export const DELIVERY_SLOTS = ["Today 18:00–19:00", "Today 19:00–20:00", "Tomorrow 08:00–09:00", "Tomorrow 12:00–13:00"];
 
-export function validCard(number: string, expiry: string, cvc: string): string | null {
+/** How a slot reads in a language. Orders keep the English slot, so they do not depend on the language. */
+export function slotLabel(slot: string, locale: Locale): string {
+  return slot.replace("Today", translate(locale, "checkout.today")).replace("Tomorrow", translate(locale, "checkout.tomorrow"));
+}
+
+export function validCard(number: string, expiry: string, cvc: string, locale: Locale = "en"): string | null {
   const digits = number.replace(/\s+/g, "");
-  if (!/^\d{16}$/.test(digits)) return "Enter the 16 digits of your card.";
+  if (!/^\d{16}$/.test(digits)) return translate(locale, "checkout.cardError");
   const match = /^(\d{2})\/(\d{2})$/.exec(expiry.trim());
-  if (!match || Number(match[1]) < 1 || Number(match[1]) > 12) return "Enter the expiry date as MM/YY.";
-  if (!/^\d{3}$/.test(cvc.trim())) return "Enter the 3-digit security code.";
+  if (!match || Number(match[1]) < 1 || Number(match[1]) > 12) return translate(locale, "checkout.expiryError");
+  if (!/^\d{3}$/.test(cvc.trim())) return translate(locale, "checkout.cvcError");
   return null;
 }
 
-export function validAddress(address: Address): string | null {
-  if (!address.line1.trim()) return "Enter your street address.";
-  if (!address.city.trim()) return "Enter your city.";
-  if (!/^\d{5}$/.test(address.postcode.trim())) return "Enter a 5-digit postcode.";
+export function validAddress(address: Address, locale: Locale = "en"): string | null {
+  if (!address.line1.trim()) return translate(locale, "checkout.streetError");
+  if (!address.city.trim()) return translate(locale, "checkout.cityError");
+  if (!/^\d{5}$/.test(address.postcode.trim())) return translate(locale, "checkout.postcodeError");
   return null;
 }

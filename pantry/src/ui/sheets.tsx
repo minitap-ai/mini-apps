@@ -1,13 +1,15 @@
 import { useState, type ReactNode } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { useI18n } from "@/state/i18n";
 import { Body, Button, Toggle } from "./kit";
 import { colors, radius, space, type } from "./theme";
 
 export function BottomSheet({ children, testID, onClose }: { children: ReactNode; testID: string; onClose: () => void }) {
+  const { t } = useI18n();
   return (
     <Modal transparent animationType="slide" visible onRequestClose={onClose}>
       <View style={styles.backdrop}>
-        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close" />
+        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel={t("sheet.close")} />
         <View style={styles.sheet} testID={testID} accessibilityViewIsModal>
           <View style={styles.handle} />
           {children}
@@ -30,50 +32,52 @@ export function Dialog({ children, testID, onClose }: { children: ReactNode; tes
 }
 
 export function ConsentSheet({ onDone }: { onDone: (choice: "all" | "essential") => void }) {
+  const { t } = useI18n();
   const [managing, setManaging] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [ads, setAds] = useState(false);
   if (managing) {
     return (
       <BottomSheet testID="consent-manage" onClose={() => setManaging(false)}>
-        <Text style={type.title}>Privacy choices</Text>
-        <Toggle label="Essential" hint="Needed for your cart and sign-in" value onChange={() => {}} testID="consent-essential" />
-        <Toggle label="Analytics" hint="Helps us improve Pantry" value={analytics} onChange={setAnalytics} testID="consent-analytics" />
-        <Toggle label="Personalised offers" value={ads} onChange={setAds} testID="consent-ads" />
-        <Button label="Save choices" testID="consent-save" onPress={() => onDone(analytics && ads ? "all" : "essential")} />
+        <Text style={type.title}>{t("consent.manageTitle")}</Text>
+        <Toggle label={t("consent.essential")} hint={t("consent.essentialHint")} value onChange={() => {}} testID="consent-essential" />
+        <Toggle label={t("consent.analytics")} hint={t("consent.analyticsHint")} value={analytics} onChange={setAnalytics} testID="consent-analytics" />
+        <Toggle label={t("consent.ads")} value={ads} onChange={setAds} testID="consent-ads" />
+        <Button label={t("consent.save")} testID="consent-save" onPress={() => onDone(analytics && ads ? "all" : "essential")} />
       </BottomSheet>
     );
   }
   return (
     <BottomSheet testID="consent-sheet" onClose={() => onDone("essential")}>
-      <Text style={type.title}>We value your privacy</Text>
-      <Body>We use cookies to keep your basket, measure how Pantry is used and show offers you may like.</Body>
-      <Button label="Accept all" testID="consent-accept" onPress={() => onDone("all")} />
-      <Button label="Manage choices" testID="consent-open-manage" kind="secondary" onPress={() => setManaging(true)} />
+      <Text style={type.title}>{t("consent.title")}</Text>
+      <Body>{t("consent.body")}</Body>
+      <Button label={t("consent.accept")} testID="consent-accept" onPress={() => onDone("all")} />
+      <Button label={t("consent.manage")} testID="consent-open-manage" kind="secondary" onPress={() => setManaging(true)} />
     </BottomSheet>
   );
 }
 
 export const WHATS_NEW = [
-  { emoji: "⚡", title: "Express delivery", body: "Get your groceries in under an hour in selected areas." },
-  { emoji: "🏷️", title: "Deal of the day", body: "One product at 20% off, every day." },
-  { emoji: "🔁", title: "Reorder in one tap", body: "Find your past baskets under Orders." },
-];
+  { emoji: "⚡", title: "whatsNew.express.title", body: "whatsNew.express.body" },
+  { emoji: "🏷️", title: "whatsNew.deal.title", body: "whatsNew.deal.body" },
+  { emoji: "🔁", title: "whatsNew.reorder.title", body: "whatsNew.reorder.body" },
+] as const;
 
 export function WhatsNewSheet({ onClose }: { onClose: () => void }) {
+  const { t } = useI18n();
   return (
     <BottomSheet testID="whats-new-sheet" onClose={onClose}>
-      <Text style={type.title}>What's new in Pantry</Text>
+      <Text style={type.title}>{t("whatsNew.title")}</Text>
       {WHATS_NEW.map((item) => (
         <View key={item.title} style={styles.feature}>
           <Text style={{ fontSize: 28 }}>{item.emoji}</Text>
           <View style={{ flex: 1 }}>
-            <Text style={type.bodyStrong}>{item.title}</Text>
-            <Text style={type.small}>{item.body}</Text>
+            <Text style={type.bodyStrong}>{t(item.title)}</Text>
+            <Text style={type.small}>{t(item.body)}</Text>
           </View>
         </View>
       ))}
-      <Button label="Got it" testID="whats-new-close" onPress={onClose} />
+      <Button label={t("whatsNew.close")} testID="whats-new-close" onPress={onClose} />
     </BottomSheet>
   );
 }
