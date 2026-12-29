@@ -1,16 +1,18 @@
 import { StyleSheet, Text, View } from "react-native";
-import { euros, type Totals } from "@/lib/pricing";
+import type { Totals } from "@/lib/pricing";
+import { useI18n } from "@/state/i18n";
 import { Card, Row } from "./kit";
 import { colors, space, type } from "./theme";
 
 export function TotalsCard({ totals, testID = "totals" }: { totals: Totals; testID?: string }) {
+  const { t, money } = useI18n();
   return (
     <Card testID={testID}>
-      <Line label="Subtotal" value={euros(totals.subtotalCents)} testID={`${testID}-subtotal`} />
-      {totals.discountCents > 0 ? <Line label="Discount" value={`−${euros(totals.discountCents)}`} testID={`${testID}-discount`} /> : null}
-      <Line label="Delivery" value={totals.deliveryCents === 0 ? "Free" : euros(totals.deliveryCents)} testID={`${testID}-delivery`} />
+      <Line label={t("totals.subtotal")} value={money(totals.subtotalCents)} testID={`${testID}-subtotal`} />
+      {totals.discountCents > 0 ? <Line label={t("totals.discount")} value={`−${money(totals.discountCents)}`} testID={`${testID}-discount`} /> : null}
+      <Line label={t("totals.delivery")} value={totals.deliveryCents === 0 ? t("totals.free") : money(totals.deliveryCents)} testID={`${testID}-delivery`} />
       <View style={styles.rule} />
-      <Line label="Total" value={euros(totals.totalCents)} testID={`${testID}-total`} strong />
+      <Line label={t("totals.total")} value={money(totals.totalCents)} testID={`${testID}-total`} strong />
     </Card>
   );
 }

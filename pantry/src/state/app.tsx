@@ -2,6 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ACCOUNTS, type Account } from "@/lib/accounts";
 import { newInstallSeed, settingsFrom, type ChaosSettings } from "@/lib/chaos";
+import type { Locale } from "@/lib/i18n";
 import type { Address, Order } from "@/lib/orders";
 import type { CartLine } from "@/lib/pricing";
 
@@ -16,6 +17,7 @@ export interface Prefs {
 }
 
 export interface Persisted {
+  locale: Locale;
   installSeed: string;
   launches: number;
   onboardingDone: boolean;
@@ -34,6 +36,7 @@ export interface Persisted {
 }
 
 const EMPTY: Persisted = {
+  locale: "en",
   installSeed: "",
   launches: 0,
   onboardingDone: false,

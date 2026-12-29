@@ -5,6 +5,7 @@ import type { Product } from "@/lib/catalog";
 import { saleProductId } from "@/lib/pricing";
 import { useApp } from "@/state/app";
 import { useCart } from "@/state/cart";
+import { useI18n } from "@/state/i18n";
 import { Button } from "./kit";
 import { Price, ProductImage } from "./late";
 import { colors, radius, space, type } from "./theme";
@@ -13,12 +14,14 @@ import { useToast } from "./toast";
 /** The add button's wording is an A/B test, drawn once per install. */
 export function useAddLabel(): string {
   const { chaos } = useApp();
-  return happens(chaos, "addLabelVariantB") ? "Add to basket" : "Add to cart";
+  const { t } = useI18n();
+  return t(happens(chaos, "addLabelVariantB") ? "product.addB" : "product.addA");
 }
 
 export function ProductCard({ product }: { product: Product }) {
   const cart = useCart();
   const toast = useToast();
+  const { t } = useI18n();
   const label = useAddLabel();
   const variant = product.variants[0];
   if (!variant) return null;
@@ -36,9 +39,9 @@ export function ProductCard({ product }: { product: Product }) {
         <Text style={type.bodyStrong}>{product.name}</Text>
         <Text style={type.small}>
           {variant.label}
-          {product.organic ? " · Organic" : ""}
+          {product.organic ? ` · ${t("product.organic")}` : ""}
         </Text>
-        {onSale ? <Text style={styles.sale} testID={`sale-badge-${product.id}`}>Deal of the day −20%</Text> : null}
+        {onSale ? <Text style={styles.sale} testID={`sale-badge-${product.id}`}>{t("product.saleBadge")}</Text> : null}
         <Price product={product} variant={variant} testID={`price-${product.id}`} />
       </View>
       <Button
@@ -48,7 +51,7 @@ export function ProductCard({ product }: { product: Product }) {
         style={{ paddingHorizontal: space.md, minHeight: 44 }}
         onPress={() => {
           cart.add(product.id, variant.id);
-          toast(`${product.name} added`);
+          toast(t("product.added", { name: product.name }));
         }}
       />
     </Pressable>

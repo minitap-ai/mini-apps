@@ -21,6 +21,12 @@ There is **no backend**: the catalog ships with the app, and the cart, orders an
 Promo codes: `WELCOME10` (10 % from €15), `FRESH5` (5 %). Delivery is €2.99, free from €35. Any 16-digit
 card number with a valid `MM/YY` and a 3-digit CVC is accepted; nothing is charged.
 
+## Languages
+
+English (the default, whatever the phone's language) or French, chosen under Account → Language and kept on
+the phone. Home, Cart, Checkout and the tab bar are translated, with the components they share with other
+screens; the other screens and the product names are in English. The strings are in `src/lib/i18n.ts`.
+
 ## Run
 
 ```bash
@@ -40,7 +46,7 @@ Deep links use the `pantry://` scheme with the screens' paths (`pantry://cart`, 
 | Path | What |
 |---|---|
 | `src/app/` | Screens (expo-router): tabs Home, Search, Cart, Orders, Account, plus product, category, sign-in, checkout, order, profile, notifications |
-| `src/lib/` | Catalog, pricing, accounts, orders, permissions, and `chaos.ts` |
+| `src/lib/` | Catalog, pricing, accounts, orders, permissions, translations (`i18n.ts`), and `chaos.ts` |
 | `src/state/` | The persisted app state and the cart |
 | `src/ui/` | Theme, components, sheets and dialogs |
 
